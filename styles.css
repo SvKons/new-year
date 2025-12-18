@@ -36,14 +36,19 @@ html {
 
 html,
 body {
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
 }
 
 body {
     font-family: 'Montserrat', sans-serif;
     background: var(--night-deep);
     color: var(--text-primary);
+    position: relative;
+}
+
+body > div[x-data] {
+    position: relative;
+    min-height: 100vh;
 }
 
 img {
@@ -77,8 +82,12 @@ img {
 }
 
 .bg-layer {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 100%;
     background: linear-gradient(180deg, #0a1628 0%, #0d1f3c 30%, #132744 60%, #1a3a5c 100%);
     z-index: 0;
 }
@@ -114,7 +123,7 @@ img {
 
 .snowflake {
     position: absolute;
-    background-image: url('img/snowflakes.png');
+    background-image: url('img/snowflakes-2.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -133,8 +142,12 @@ img {
 }
 
 .garlands {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 100%;
     pointer-events: none;
     z-index: 20;
 }
@@ -254,14 +267,14 @@ img {
 }
 
 .screen {
-    position: fixed;
-    inset: 0;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
     z-index: 10;
 }
 
 .screen-select {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow-y: visible;
 }
 
 .content {
@@ -377,26 +390,25 @@ img {
     body {
         display: flex;
         justify-content: center;
-        align-items: center;
+        align-items: flex-start;
         background: #050a15;
+        padding: 20px 0;
+    }
+    body > div[x-data] {
+        max-width: 430px;
+        width: 100%;
+        border-radius: 40px;
+        overflow: hidden;
+        margin: 0 auto;
     }
     .bg-layer {
-        max-width: 430px;
-        left: 50%;
-        transform: translateX(-50%);
         border-radius: 40px;
-        height: calc(100% - 40px);
-        top: 20px;
-        overflow: hidden;
+    }
+    .garlands {
+        border-radius: 40px;
     }
     .screen {
-        max-width: 430px;
-        left: 50%;
-        transform: translateX(-50%);
-        height: calc(100% - 40px);
-        top: 20px;
         border-radius: 40px;
-        overflow: hidden;
     }
 }
 
