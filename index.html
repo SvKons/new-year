@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <title>Гороскоп 2026 — Рождественское издание</title>
+        <link rel="stylesheet" href="styles.css" />
+
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <script src="scripts/app.js"></script>
+    </head>
+    <body>
+        <div x-data="horoscopeApp()">
+            <!-- Фоновый слой -->
+            <div class="bg-layer">
+                <div class="stars"></div>
+                <div class="snowfall">
+                    <template x-for="flake in snowflakes" :key="flake.id">
+                        <div class="snowflake" :style="flake.style"></div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Гирлянды -->
+            <div class="garlands">
+                <div class="garland garland-left">
+                    <template x-for="(color, i) in garlandColors" :key="'left-'+i">
+                        <div class="garland-light" :class="'light-' + color"></div>
+                    </template>
+                </div>
+                <div class="garland garland-right">
+                    <template x-for="(color, i) in [...garlandColors].reverse()" :key="'right-'+i">
+                        <div class="garland-light" :class="'light-' + color"></div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Главный экран -->
+            <div class="screen screen-select">
+                <div class="content content-center">
+                    <div class="main-logo">
+                        <img src="img/logo-white.png" alt="Логотип МТИ" />
+                    </div>
+
+                    <div class="year-container">
+                        <span class="year-static">202</span>
+                        <div class="year-digit-wrapper">
+                            <div class="year-digit-roll">
+                                <span class="year-digit">5</span>
+                                <span class="year-digit">6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 class="main-title">Поздравляем с наступающим новым годом!</h1>
+
+                    <div class="greeting-text">
+                        <p>
+                            Если вы читаете эти строки, значит, ещё одна <span class="text-color">удивительная глава</span> под названием «Старый год» бережно дописана и заняла своё место на полке вашей истории.
+                            <span class="text-color">Перелистнём страницу?</span>
+                        </p>
+
+                        <p>
+                            Пусть новая глава <span class="text-color">пахнет мандаринами и надеждой</span>, а за окном будет много снега — самого красивого и пушистого. Пусть в ней будет много света — и праздничного, от гирлянд, и
+                            <span class="text-color">тёплого — того, что живёт в сердце</span>.
+                        </p>
+
+                        <p>
+                            Желаем, чтобы мелодия наступающего года складывалась из <span class="text-color">звонкого смеха</span> близких, тёплых разговоров за столом и <span class="text-color">тихого, но такого важного спокойствия</span> в душе.
+                            Пусть у вас будет достаточно <span class="text-color">смелости — для новых начинаний</span>, и достаточно <span class="text-color">мудрости — чтобы ценить мгновения</span>.
+                        </p>
+
+                        <p>Пусть этот год будет похож на самый лучший момент в любимой истории: когда всё только начинается, герои обретают друг друга, а впереди — <span class="text-color">целая вселенная добра</span>.</p>
+
+                        <p>Счастливого Нового года! Пусть он будет полон <span class="text-color">волшебства — того, в которое мы верим, и того, которое творим сами</span>.</p>
+
+                        <div class="img-wrap">
+                            <img src="img/santa.png" alt="Картинка деда мороза" />
+                        </div>
+
+                        <p class="text-color margin">С уважением, <br />ваш ИТ-отдел добрых дел</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
